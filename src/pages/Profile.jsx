@@ -8,7 +8,9 @@ const Profile = ({ setIsProfileOpen }) => {
 
   useEffect(() => {
     const fetchUser = async () => {
-      const res = await fetch(`http://localhost:3000/users?id=${userId}`);
+      const res = await fetch(
+        `https://json-server-backend-wiw7.onrender.com/users?id=${userId}`,
+      );
       const data = await res.json();
       const [user] = data;
       setUser(user);

@@ -19,7 +19,7 @@ export default function LoginForm() {
   const onSubmit = async ({ email, password }) => {
     try {
       const res = await fetch(
-        `http://localhost:3000/users?email=${email}&password=${password}`,
+        `https://json-server-backend-wiw7.onrender.com/users?email=${email}&password=${password}`,
       );
       const [user] = await res.json();
 

@@ -65,13 +65,16 @@ export default function BookUploadForm() {
   const uploadData = async (data) => {
     try {
       setSubmitted(true);
-      const res = await fetch("http://localhost:3000/books", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://json-server-backend-wiw7.onrender.com/books",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
         },
-        body: JSON.stringify(data),
-      });
+      );
 
       if (!res) return toast.error("Something went wrong.");
 

@@ -18,7 +18,7 @@ const MyBooks = () => {
   useEffect(() => {
     async function getData() {
       const response = await fetch(
-        `http://localhost:3000/books?userId=${user.id}`,
+        `https://json-server-backend-wiw7.onrender.com/books?userId=${user.id}`,
       );
       const data = await response.json();
       setData(data);
@@ -38,9 +38,12 @@ const MyBooks = () => {
 
   const handelDelete = async () => {
     try {
-      const res = await fetch(`http://localhost:3000/books/${deleteBook.id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `https://json-server-backend-wiw7.onrender.com/books/${deleteBook.id}`,
+        {
+          method: "DELETE",
+        },
+      );
 
       if (!res.ok) {
         throw new Error("Failed to delete");

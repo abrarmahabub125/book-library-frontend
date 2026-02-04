@@ -22,7 +22,9 @@ const router = createBrowserRouter([
         path: "/",
         Component: HomePage,
         loader: async () => {
-          const res = await fetch("http://localhost:3000/books");
+          const res = await fetch(
+            "https://json-server-backend-wiw7.onrender.com/books",
+          );
           const books = await res.json();
           return books;
         },
@@ -42,7 +44,9 @@ const router = createBrowserRouter([
             path: "all-books",
             Component: AllBooksPage,
             loader: async () => {
-              const res = await fetch("http://localhost:3000/books");
+              const res = await fetch(
+                "https://json-server-backend-wiw7.onrender.com/books",
+              );
               const books = await res.json();
               return books;
             },
@@ -65,7 +69,7 @@ const router = createBrowserRouter([
             Component: BookDetails,
             loader: async ({ params }) => {
               const res = await fetch(
-                `http://localhost:3000/books?id=${params.id}`,
+                `https://json-server-backend-wiw7.onrender.com/books?id=${params.id}`,
               );
               const book = res.json();
               return book;
