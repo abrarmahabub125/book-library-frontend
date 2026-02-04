@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+html::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  display: none;
+}
+html {
+  -ms-overflow-style: none; /* IE & old Edge */
+  scrollbar-width: none; /* Firefox */
+  -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+}
+
+@layer base {
+  :root {
+    /* Facebook Light Mode */
+    --brand: #1877f2; /* Facebook Blue */
+
+    --bg-main: #ffffff; /* Background for main content */
+    --bg-secondary: #f0f2f5; /* Secondary sections */
+    --bg-tertiary: #e4e6eb; /* Tertiary / cards */
+
+    --text-primary: #050505; /* Main text */
+    --text-secondary: #65676b; /* Secondary text */
+    --text-tertiary: #8a8d91; /* Tertiary text / captions */
+  }
+
+  [data-theme="dark"] {
+    /* Facebook Dark Mode */
+    --brand: #13a1ab; /* Brand stays same */
+
+    --bg-main: #121212; /* Dark main background */
+    --bg-secondary: #242526; /* Secondary dark sections */
+    --bg-tertiary: #3a3b3c; /* Cards / tertiary dark background */
+
+    --text-primary: #e4e6eb; /* Main text */
+    --text-secondary: #b0b3b8; /* Secondary text */
+    --text-tertiary: #8a8d91; /* Tertiary text / captions */
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@theme inline {
+  --color-brand: #13a1ab;
+
+  --color-main: var(--bg-main);
+  --color-secondaryBg: var(--bg-secondary);
+  --color-tertiaryBg: var(--bg-tertiary);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-tertiary: var(--text-tertiary);
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE & old Edge */
+    scrollbar-width: none; /* Firefox */
+    -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+  }
+
+  .footer-link {
+    @apply mb-1 text-sm text-white transition-all duration-200 hover:underline;
+  }
+}
