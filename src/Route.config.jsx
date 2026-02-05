@@ -38,20 +38,30 @@ const router = createBrowserRouter([
         Component: SignUpForm,
       },
       {
+        path: "all-books",
+        Component: AllBooksPage,
+        loader: async () => {
+          const res = await fetch(
+            "https://json-server-backend-wiw7.onrender.com/books",
+          );
+          const books = await res.json();
+          return books;
+        },
+      },
+      {
+        path: "book-details/:id",
+        Component: BookDetails,
+        loader: async ({ params }) => {
+          const res = await fetch(
+            `https://json-server-backend-wiw7.onrender.com/books?id=${params.id}`,
+          );
+          const book = await res.json();
+          return book;
+        },
+      },
+      {
         element: <ProtectedRoute />,
         children: [
-          {
-            path: "all-books",
-            Component: AllBooksPage,
-            loader: async () => {
-              const res = await fetch(
-                "https://json-server-backend-wiw7.onrender.com/books",
-              );
-              const books = await res.json();
-              return books;
-            },
-          },
-
           {
             path: "add-book",
             Component: AddBook,
@@ -63,17 +73,6 @@ const router = createBrowserRouter([
           {
             path: "my-books",
             Component: MyBooks,
-          },
-          {
-            path: "book-details/:id",
-            Component: BookDetails,
-            loader: async ({ params }) => {
-              const res = await fetch(
-                `https://json-server-backend-wiw7.onrender.com/books?id=${params.id}`,
-              );
-              const book = res.json();
-              return book;
-            },
           },
         ],
       },
