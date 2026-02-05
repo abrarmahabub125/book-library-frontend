@@ -70,7 +70,7 @@ export default function SignUpForm() {
 
     if (validateForm()) {
       try {
-        await fetch("https://json-server-backend-wiw7.onrender.com//users", {
+        await fetch("https://json-server-backend-wiw7.onrender.com/users", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
