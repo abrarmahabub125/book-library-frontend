@@ -6,20 +6,19 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const saveUser = localStorage.getItem("user");
+    const saveUser = localStorage.getItem("user_id");
+
     if (saveUser) {
-      setUser(JSON.parse(saveUser));
+      setUser(saveUser);
     }
   }, []);
 
   const login = (userData) => {
-    // localStorage.setItem("user", JSON.stringify(userData));
     localStorage.setItem("user_id", userData.id);
     setUser(userData); // 🔥 THIS triggers re-render everywhere
   };
 
   const logout = () => {
-    localStorage.removeItem("user");
     localStorage.removeItem("user_id");
     setUser(null);
   };

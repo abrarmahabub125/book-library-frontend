@@ -3,8 +3,6 @@ import { useAuth } from "../hooks/useAuth";
 import { Star } from "lucide-react";
 import ConfirmDeleteModal from "../components/ConfirmDeleteModal";
 import { toast } from "react-toastify";
-import { useNavigation } from "react-router";
-import Loader from "../components/Loader";
 import { Link } from "react-router";
 
 const MyBooks = () => {
@@ -12,8 +10,6 @@ const MyBooks = () => {
   const [data, setData] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [deleteBook, setDeleteBook] = useState({});
-
-  const navigation = useNavigation();
 
   useEffect(() => {
     async function getData() {
@@ -57,8 +53,6 @@ const MyBooks = () => {
 
     setIsModalOpen(false);
   };
-
-  if (navigation.state === "loading") return <Loader />;
 
   if (data.length === 0)
     return (

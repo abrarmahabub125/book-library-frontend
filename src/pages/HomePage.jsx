@@ -3,14 +3,9 @@ import Banner from "../components/Banner";
 import LatestBookSection from "../components/LatestBookSection";
 import FeaturesBook from "../components/FeaturesBook";
 import AboutSection from "../components/AboutSection";
-import { useNavigation } from "react-router";
-import Loader from "../components/Loader";
 
 const HomePage = () => {
-  const navigation = useNavigation();
   const books = useLoaderData();
-
-  if (navigation.state === "loading") return <Loader />;
 
   return (
     <div className="bg-main pt-12 lg:pt-18">

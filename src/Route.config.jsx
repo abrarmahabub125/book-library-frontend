@@ -1,21 +1,27 @@
 import { createBrowserRouter } from "react-router";
 import RootLayout from "./layouts/RootLayout";
-import HomePage from "./pages/HomePage";
-import AllBooksPage from "./pages/AllBooksPage";
-import AddBook from "./pages/AddBook";
-import UpdateBook from "./pages/UpdateBook";
-import MyBooks from "./pages/MyBooks";
-import BookDetails from "./pages/BookDetails";
-import LoginForm from "./pages/Login";
 import NotFound from "./pages/NotFound";
-import SignUpForm from "./pages/SignUpForm";
 import ProtectedRoute from "./pages/ProtectedRoute";
+import { lazy } from "react";
+import Loader from "./components/Loader";
+
+//==========================================================//
+
+const HomePage = lazy(() => import("./pages/HomePage"));
+const AllBooksPage = lazy(() => import("./pages/AllBooksPage"));
+const AddBook = lazy(() => import("./pages/AddBook"));
+const BookDetails = lazy(() => import("./pages/BookDetails"));
+const LoginForm = lazy(() => import("./pages/Login"));
+const SignUpForm = lazy(() => import("./pages/SignUpForm"));
+const MyBooks = lazy(() => import("./pages/MyBooks"));
+
 // ========================================================= //
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
+    hydrateFallbackElement: <Loader />,
     errorElement: <NotFound />,
     children: [
       {
@@ -65,10 +71,6 @@ const router = createBrowserRouter([
           {
             path: "add-book",
             Component: AddBook,
-          },
-          {
-            path: "update-book/:id",
-            Component: UpdateBook,
           },
           {
             path: "my-books",
